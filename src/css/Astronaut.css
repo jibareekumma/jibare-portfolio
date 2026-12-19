@@ -13,90 +13,68 @@
   transform-origin: 230px 215px;
   animation: glow-breathe 5s ease-in-out infinite alternate;
 }
-.astro .ring {
-  transform-origin: 230px 300px;
-  animation: ring-tilt 10s ease-in-out infinite alternate;
+.astro .hole-halo {
+  animation: halo-pulse 6s ease-in-out infinite alternate;
 }
-.astro .astro-float {
-  transform-origin: 230px 220px;
-  animation: astro-float 7s ease-in-out infinite;
+.astro .photon {
+  animation: photon-pulse 3s ease-in-out infinite alternate;
 }
-.astro .astro-body {
-  animation: astro-dip 0.6s cubic-bezier(0.45, 0, 0.55, 1) infinite alternate;
+.astro .disk-flow {
+  stroke-dasharray: 26 22;
+  animation: disk-flow 3s linear infinite;
 }
-.astro .astro-torso {
-  transform-origin: 230px 300px;
-  animation: astro-sway 1.2s cubic-bezier(0.45, 0, 0.55, 1) infinite alternate;
-}
-.astro .astro-head {
-  transform-origin: 230px 196px;
-  animation: astro-head 1.2s cubic-bezier(0.45, 0, 0.55, 1) infinite alternate;
-  animation-delay: 0.14s;
-}
-.astro .arm-l {
-  transform-origin: 188px 214px;
-  animation: arm-l 1.2s cubic-bezier(0.45, 0, 0.55, 1) infinite alternate;
-}
-.astro .arm-r {
-  transform-origin: 272px 214px;
-  animation: arm-r 0.6s cubic-bezier(0.45, 0, 0.55, 1) infinite alternate;
-}
-.astro .leg-l {
-  transform-origin: 208px 292px;
-  animation: leg-l 1.2s cubic-bezier(0.45, 0, 0.55, 1) infinite alternate;
-}
-.astro .leg-r {
-  transform-origin: 252px 292px;
-  animation: leg-r 1.2s cubic-bezier(0.45, 0, 0.55, 1) infinite alternate;
-}
-.astro .astro-shadow {
-  transform-origin: 230px 410px;
-  animation: astro-shadow 0.6s ease-in-out infinite alternate;
-}
-.astro .astro-pulse {
-  transform-origin: 230px 410px;
+.astro .streak {
+  stroke: #A8AEC2;
+  stroke-width: 1.4;
+  stroke-linecap: round;
   opacity: 0;
-  animation: astro-pulse 1.2s ease-out infinite;
-}
-.astro .eq {
-  transform-box: fill-box;
-  transform-origin: 50% 100%;
-  animation: eq-bar 0.6s ease-in-out infinite alternate;
+  animation: streak var(--s, 6s) linear infinite;
   animation-delay: var(--d, 0s);
 }
+.astro .astro-float {
+  transform-origin: 235px 300px;
+  animation: astro-float 6s ease-in-out infinite;
+}
+.astro .astro-board {
+  transform-origin: 235px 308px;
+  animation: board-rock 7s ease-in-out infinite alternate;
+}
+.astro .thrust {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: thrust-pulse 2.4s ease-in-out infinite alternate;
+}
+.astro .thrust-core {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: thrust-pulse 1.6s ease-in-out infinite alternate;
+}
+.astro .ember {
+  opacity: 0;
+  animation: ember-drift 2.4s ease-out infinite;
+  animation-delay: var(--d, 0s);
+}
+.astro .astro-torso {
+  transform-origin: 205px 290px;
+  animation: torso-breathe 4s ease-in-out infinite alternate;
+}
+.astro .astro-head {
+  transform-origin: 212px 196px;
+  animation: head-look 6s ease-in-out infinite alternate;
+}
 .astro .led {
-  animation: led-blink 1.2s steps(1) infinite;
+  animation: led-blink 1.8s steps(1) infinite;
 }
 .astro .visor-sweep {
-  animation: visor-sweep 6s ease-in-out infinite;
+  animation: visor-sweep 8s ease-in-out infinite;
 }
 .astro .visor-glint {
   animation: visor-glint 3s ease-in-out infinite alternate;
-}
-.astro .badge-disc {
-  filter: drop-shadow(0 0 4px #68738C);
-}
-.astro .badge-ring {
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: badge-ping 2.4s ease-out infinite;
-}
-.astro .badge-code {
-  animation: badge-glow 2.4s ease-in-out infinite alternate;
 }
 .astro .spark {
   transform-box: fill-box;
   transform-origin: center;
   animation: twinkle 3.4s ease-in-out infinite;
-  animation-delay: var(--d, 0s);
-}
-.astro .glyph {
-  fill: var(--accent-soft, #A8AEC2);
-  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  font-size: 16px;
-  font-weight: 600;
-  opacity: 0;
-  animation: glyph-rise 4.2s ease-out infinite;
   animation-delay: var(--d, 0s);
 }
 
@@ -110,104 +88,96 @@
     opacity: 1;
   }
 }
-@keyframes ring-tilt {
+@keyframes halo-pulse {
   from {
-    transform: rotate(-17deg);
+    opacity: 0.6;
   }
   to {
-    transform: rotate(-13deg);
+    opacity: 1;
+  }
+}
+@keyframes photon-pulse {
+  from {
+    opacity: 0.35;
+  }
+  to {
+    opacity: 0.9;
+  }
+}
+@keyframes disk-flow {
+  to {
+    stroke-dashoffset: -48;
+  }
+}
+@keyframes streak {
+  0% {
+    opacity: 0;
+    transform: translateX(0);
+  }
+  15% {
+    opacity: 0.6;
+  }
+  85% {
+    opacity: 0.6;
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(-500px);
   }
 }
 @keyframes astro-float {
   0%, 100% {
-    transform: translateY(0) rotate(-1deg);
-  }
-  50% {
-    transform: translateY(-12px) rotate(1.2deg);
-  }
-}
-@keyframes astro-dip {
-  from {
     transform: translateY(0);
   }
-  to {
-    transform: translateY(7px);
+  50% {
+    transform: translateY(-11px);
   }
 }
-@keyframes astro-sway {
+@keyframes board-rock {
   from {
-    transform: rotate(-4deg);
+    transform: rotate(-1.4deg);
   }
   to {
-    transform: rotate(4deg);
+    transform: rotate(1.4deg);
   }
 }
-@keyframes astro-head {
-  from {
-    transform: rotate(-6deg) translateY(0);
-  }
-  to {
-    transform: rotate(4deg) translateY(-3px);
-  }
-}
-@keyframes arm-l {
-  from {
-    transform: rotate(52deg);
-  }
-  to {
-    transform: rotate(30deg);
-  }
-}
-@keyframes arm-r {
-  from {
-    transform: rotate(-122deg);
-  }
-  to {
-    transform: rotate(-144deg);
-  }
-}
-@keyframes leg-l {
-  from {
-    transform: rotate(7deg);
-  }
-  to {
-    transform: rotate(-4deg);
-  }
-}
-@keyframes leg-r {
-  from {
-    transform: rotate(4deg);
-  }
-  to {
-    transform: rotate(-7deg);
-  }
-}
-@keyframes astro-shadow {
+@keyframes thrust-pulse {
   from {
     transform: scaleX(0.85);
-    opacity: 0.2;
+    opacity: 0.55;
   }
   to {
-    transform: scaleX(1);
-    opacity: 0.34;
+    transform: scaleX(1.05);
+    opacity: 1;
   }
 }
-@keyframes astro-pulse {
-  from {
-    transform: scale(0.7);
-    opacity: 0.45;
-  }
-  to {
-    transform: scale(1.45);
+@keyframes ember-drift {
+  0% {
     opacity: 0;
+    transform: translate(0, 0);
+  }
+  20% {
+    opacity: 0.9;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-46px, 8px);
   }
 }
-@keyframes eq-bar {
+@keyframes torso-breathe {
   from {
-    transform: scaleY(0.25);
+    transform: rotate(-0.8deg);
   }
   to {
-    transform: scaleY(1);
+    transform: rotate(1deg);
+  }
+}
+@keyframes head-look {
+  from {
+    transform: rotate(-1.5deg);
+  }
+  to {
+    transform: rotate(2.5deg);
   }
 }
 @keyframes led-blink {
@@ -220,42 +190,24 @@
 }
 @keyframes visor-sweep {
   0%, 55% {
-    transform: translateX(-60px);
+    transform: translateX(0);
     opacity: 0;
   }
   60% {
     opacity: 1;
   }
   85% {
-    transform: translateX(150px);
+    transform: translateX(60px);
     opacity: 1;
   }
   90%, 100% {
-    transform: translateX(150px);
+    transform: translateX(60px);
     opacity: 0;
   }
 }
 @keyframes visor-glint {
   from {
     opacity: 0.55;
-  }
-  to {
-    opacity: 1;
-  }
-}
-@keyframes badge-ping {
-  from {
-    transform: scale(1);
-    opacity: 0.8;
-  }
-  to {
-    transform: scale(1.45);
-    opacity: 0;
-  }
-}
-@keyframes badge-glow {
-  from {
-    opacity: 0.7;
   }
   to {
     opacity: 1;
@@ -269,19 +221,6 @@
   50% {
     opacity: 1;
     transform: scale(1.05);
-  }
-}
-@keyframes glyph-rise {
-  0% {
-    opacity: 0;
-    transform: translate(0, 0);
-  }
-  20% {
-    opacity: 0.9;
-  }
-  100% {
-    opacity: 0;
-    transform: translate(var(--dx, 0px), -60px);
   }
 }
 @media (prefers-reduced-motion: reduce) {
