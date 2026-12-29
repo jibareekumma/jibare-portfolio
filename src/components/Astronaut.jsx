@@ -1,139 +1,209 @@
 
 
-import "../css/Astronaut.css"
+import "../css/Astronaut.scss";
 
-const Astronaut = function(){
-
-    return <svg className="astro" viewBox="0 0 460 430" role="img"
-        aria-label="An astronaut sitting on a floating board, drifting through space toward a black hole"
+/*
+ * Kept the Astronaut component name and default export so existing imports
+ * do not need to change. The artwork itself is now the animated wolf scene.
+ */
+const Astronaut = function () {
+  return (
+    <svg
+      className="wolf-scene"
+      viewBox="0 0 460 430"
+      role="img"
+      aria-label="A silver geometric wolf standing on a floating platform beside a rotating energy core in a quiet digital cosmos"
+      xmlns="http://www.w3.org/2000/svg"
     >
-        <defs>
-            <radialGradient id="astroGlow" cx="50%" cy="50%" r="50%">
-                <stop offset="0%" stopColor="#68738C" stopOpacity="0.38"/>
-                <stop offset="100%" stopColor="#68738C" stopOpacity="0"/>
-            </radialGradient>
-            <linearGradient id="astroRing" x1="0" y1="0" x2="1" y2="0">
-                <stop offset="0%" stopColor="#68738C"/>
-                <stop offset="50%" stopColor="#E6E8F0"/>
-                <stop offset="100%" stopColor="#68738C"/>
-            </linearGradient>
-            <radialGradient id="astroShell" cx="34%" cy="26%" r="80%">
-                <stop offset="0%" stopColor="#ffffff"/>
-                <stop offset="55%" stopColor="#E6E8F0"/>
-                <stop offset="100%" stopColor="#A8AEC2"/>
-            </radialGradient>
-            <linearGradient id="astroSuit" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stopColor="#ffffff"/>
-                <stop offset="100%" stopColor="#E6E8F0"/>
-            </linearGradient>
-            <linearGradient id="astroVisor" x1="0.2" y1="0" x2="0.9" y2="1">
-                <stop offset="0%" stopColor="#050608"/>
-                <stop offset="100%" stopColor="#151821"/>
-            </linearGradient>
-            <clipPath id="astroVisorClip">
-                <ellipse cx="236" cy="153" rx="28" ry="24"/>
-            </clipPath>
-            <path id="astroSpark" d="M0 -14 C1.5 -5 5 -1.5 14 0 C5 1.5 1.5 5 0 14 C-1.5 5 -5 1.5 -14 0 C-5 -1.5 -1.5 -5 0 -14Z"/>
-        </defs>
+      <defs>
+        <radialGradient id="wolfAtmosphere" cx="50%" cy="48%" r="55%">
+          <stop offset="0%" stopColor="#68738C" stopOpacity=".30" />
+          <stop offset="62%" stopColor="#343B4A" stopOpacity=".12" />
+          <stop offset="100%" stopColor="#0A0A0A" stopOpacity="0" />
+        </radialGradient>
 
-        <ellipse className="astro-glow" cx="230" cy="215" rx="215" ry="205" fill="url(#astroGlow)"/>
+        <linearGradient id="wolfSilver" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stopColor="#FFFFFF" />
+          <stop offset="48%" stopColor="#E6E8F0" />
+          <stop offset="100%" stopColor="#8992A8" />
+        </linearGradient>
 
-        <g transform="translate(60 70) scale(0.6)"><use href="#astroSpark" className="spark" fill="#A8AEC2" style={{ "--d": "0.6s" }}/></g>
-        <g transform="translate(120 380) scale(0.45)"><use href="#astroSpark" className="spark" fill="#A8AEC2" style={{ "--d": "1.4s" }}/></g>
-        <g transform="translate(290 36) scale(0.4)"><use href="#astroSpark" className="spark" fill="#ffffff" style={{ "--d": "2s" }}/></g>
-        <g transform="translate(420 340) scale(0.5)"><use href="#astroSpark" className="spark" fill="#A8AEC2" style={{ "--d": "0.9s" }}/></g>
-        <g transform="translate(36 240) scale(0.35)"><use href="#astroSpark" className="spark" fill="#ffffff" style={{ "--d": "1.8s" }}/></g>
+        <linearGradient id="wolfShadow" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stopColor="#A8AEC2" />
+          <stop offset="100%" stopColor="#343B4A" />
+        </linearGradient>
 
-        <g className="streaks">
-            <line className="streak" x1="440" y1="60" x2="480" y2="60" style={{ "--d": "-0.5s", "--s": "6s" }}/>
-            <line className="streak" x1="440" y1="230" x2="490" y2="230" style={{ "--d": "-3s", "--s": "7s" }}/>
-            <line className="streak" x1="440" y1="270" x2="470" y2="270" style={{ "--d": "-1.5s", "--s": "6.5s" }}/>
-            <line className="streak" x1="440" y1="360" x2="485" y2="360" style={{ "--d": "-4s", "--s": "7.5s" }}/>
-            <line className="streak" x1="440" y1="400" x2="470" y2="400" style={{ "--d": "-2.2s", "--s": "6.8s" }}/>
-            <line className="streak" x1="440" y1="22" x2="470" y2="22" style={{ "--d": "-5s", "--s": "8s" }}/>
+        <linearGradient id="wolfCore" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stopColor="#FFFFFF" />
+          <stop offset="42%" stopColor="#A8AEC2" />
+          <stop offset="100%" stopColor="#68738C" />
+        </linearGradient>
+
+        <radialGradient id="wolfCoreGlow">
+          <stop offset="0%" stopColor="#E6E8F0" stopOpacity=".55" />
+          <stop offset="48%" stopColor="#68738C" stopOpacity=".22" />
+          <stop offset="100%" stopColor="#68738C" stopOpacity="0" />
+        </radialGradient>
+
+        <linearGradient id="wolfPlatform" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stopColor="#A8AEC2" />
+          <stop offset="100%" stopColor="#343B4A" />
+        </linearGradient>
+
+        <path
+          id="wolfSpark"
+          d="M0 -10 C1.2 -3.5 3.5 -1.2 10 0 C3.5 1.2 1.2 3.5 0 10 C-1.2 3.5 -3.5 1.2 -10 0 C-3.5 -1.2 -1.2 -3.5 0 -10Z"
+        />
+      </defs>
+
+      {/* Soft atmosphere and distant details */}
+      <ellipse className="wolf-atmosphere" cx="228" cy="210" rx="220" ry="190" fill="url(#wolfAtmosphere)" />
+
+      <g className="wolf-stars" fill="#E6E8F0">
+        <use href="#wolfSpark" transform="translate(72 92) scale(.42)" />
+        <use href="#wolfSpark" transform="translate(278 45) scale(.48)" />
+        <use href="#wolfSpark" transform="translate(420 250) scale(.35)" />
+        <use href="#wolfSpark" transform="translate(115 270) scale(.30)" />
+        <use href="#wolfSpark" transform="translate(330 365) scale(.36)" />
+      </g>
+
+      <g className="wolf-streaks" stroke="#68738C" strokeLinecap="round" fill="none">
+        <path d="M35 145h34" />
+        <path d="M392 300h38" />
+        <path d="M80 355h26" />
+        <path d="M286 78h24" />
+      </g>
+
+      {/* Floating energy core: the visual replacement for Saturn */}
+      <g className="energy-core" transform="translate(365 112)">
+        <circle className="energy-halo" r="76" fill="url(#wolfCoreGlow)" />
+        <g className="energy-orbit energy-orbit-back">
+          <ellipse rx="57" ry="17" fill="none" stroke="#68738C" strokeWidth="5" opacity=".72" />
+          <ellipse rx="57" ry="17" fill="none" stroke="#E6E8F0" strokeWidth="1.4" strokeDasharray="5 13" opacity=".8" />
+        </g>
+        <g className="energy-orbit energy-orbit-front">
+          <ellipse rx="57" ry="17" fill="none" stroke="url(#wolfCore)" strokeWidth="3.2" />
+        </g>
+        <path
+          className="energy-crystal"
+          d="M0 -34 L24 -12 L19 18 L0 34 L-23 13 L-18 -17Z"
+          fill="url(#wolfCore)"
+          stroke="#E6E8F0"
+          strokeWidth="1.4"
+          strokeLinejoin="round"
+        />
+        <path d="M0 -34 L0 34 L19 18 L24 -12Z" fill="#68738C" opacity=".38" />
+        <path d="M-18 -17 L0 -4 L24 -12" fill="none" stroke="#FFFFFF" strokeWidth="1.2" opacity=".65" />
+        <circle className="energy-point" cx="0" cy="-3" r="4" fill="#FFFFFF" />
+      </g>
+
+      {/* Floating platform and its soft propulsion glow */}
+      <g className="wolf-platform-group">
+        <ellipse className="platform-glow" cx="220" cy="346" rx="112" ry="18" fill="url(#wolfAtmosphere)" />
+        <ellipse className="platform-thrust" cx="220" cy="342" rx="58" ry="5" fill="#A8AEC2" opacity=".45" />
+        <path
+          d="M105 315 Q111 302 139 302 H305 Q333 302 340 315 Q333 328 305 329 H139 Q111 329 105 315Z"
+          fill="url(#wolfPlatform)"
+          stroke="#343B4A"
+          strokeWidth="2.5"
+        />
+        <path d="M132 310 H310" stroke="#E6E8F0" strokeWidth="2.4" strokeLinecap="round" opacity=".7" />
+        <path d="M151 320 H291" stroke="#343B4A" strokeWidth="4" strokeLinecap="round" opacity=".8" />
+        <circle cx="321" cy="315" r="3" fill="#E6E8F0" />
+        <circle className="platform-led" cx="119" cy="315" r="2.5" fill="#E6E8F0" />
+      </g>
+
+      {/* Wolf: deliberately graphic and emblem-like, not a realistic animal */}
+      <g className="wolf-character">
+        {/* Tail sits behind the body */}
+        <g className="wolf-tail">
+          <path
+            d="M170 221 C139 207 124 188 101 181 C111 204 124 224 151 235 C135 235 124 244 119 255 C151 251 174 243 190 231Z"
+            fill="url(#wolfShadow)"
+            stroke="#343B4A"
+            strokeWidth="3"
+            strokeLinejoin="round"
+          />
+          <path d="M111 188 Q133 207 157 222" fill="none" stroke="#E6E8F0" strokeWidth="2" opacity=".6" />
         </g>
 
-        <g transform="translate(368 112) scale(0.85)">
-            <ellipse className="hole-halo" rx="120" ry="120" fill="url(#astroGlow)"/>
-            <g transform="rotate(-16)">
-                <path d="M-92 0 A92 24 0 0 1 92 0" fill="none" stroke="url(#astroRing)" strokeWidth="6" opacity="0.55"/>
-                <path className="disk-flow" d="M-92 0 A92 24 0 0 1 92 0" fill="none" stroke="#ffffff" strokeWidth="1.8" opacity="0.7"/>
-            </g>
-            <circle r="40" fill="#050608" stroke="#68738C" strokeWidth="2"/>
-            <circle className="photon" r="43" fill="none" stroke="#A8AEC2" strokeWidth="1.5"/>
-            <g transform="rotate(-16)">
-                <path d="M-92 0 A92 24 0 0 0 92 0" fill="none" stroke="url(#astroRing)" strokeWidth="9" strokeLinecap="round"/>
-                <path className="disk-flow" d="M-92 0 A92 24 0 0 0 92 0" fill="none" stroke="#ffffff" strokeWidth="2.2" opacity="0.85"/>
-            </g>
+        {/* Body */}
+        <path
+          className="wolf-body"
+          d="M164 213 C178 190 211 181 246 190 C273 197 292 218 298 249 L286 286 H173 L151 258 C149 239 153 224 164 213Z"
+          fill="url(#wolfSilver)"
+          stroke="#343B4A"
+          strokeWidth="3"
+          strokeLinejoin="round"
+        />
+        <path d="M178 215 C203 199 239 198 267 215 C247 215 225 225 211 245 L165 252Z" fill="#FFFFFF" opacity=".55" />
+        <path d="M238 222 Q269 231 282 261 L266 282 H222 Q242 259 238 222Z" fill="#68738C" opacity=".28" />
+
+        {/* Rear legs */}
+        <g className="wolf-leg wolf-leg-back">
+          <path d="M177 258 L171 298 Q171 306 181 307 H201 L205 299 L194 292 L199 260Z" fill="url(#wolfShadow)" stroke="#343B4A" strokeWidth="3" strokeLinejoin="round" />
+        </g>
+        <g className="wolf-leg wolf-leg-front">
+          <path d="M263 253 L275 295 Q278 304 289 304 H306 Q313 302 307 294 L293 287 L287 250Z" fill="url(#wolfSilver)" stroke="#343B4A" strokeWidth="3" strokeLinejoin="round" />
+          <path d="M282 292 L303 297" stroke="#FFFFFF" strokeWidth="2" opacity=".65" />
         </g>
 
-        <g className="astro-float">
-            <g className="astro-board">
+        {/* Neck and chest */}
+        <path
+          d="M235 183 C255 172 281 174 298 191 L315 229 L289 269 L255 246 L226 219Z"
+          fill="url(#wolfShadow)"
+          stroke="#343B4A"
+          strokeWidth="3"
+          strokeLinejoin="round"
+        />
+        <path d="M258 194 L287 202 L302 230 L282 249 L261 230Z" fill="#E6E8F0" opacity=".9" />
 
-                <ellipse className="thrust" cx="235" cy="342" rx="86" ry="9" fill="url(#astroGlow)"/>
-                <ellipse className="thrust-core" cx="235" cy="334" rx="54" ry="4" fill="#A8AEC2" opacity="0.5"/>
-                <circle className="ember" cx="116" cy="318" r="2.5" fill="#E6E8F0" style={{ "--d": "0s" }}/>
-                <circle className="ember" cx="116" cy="312" r="2" fill="#A8AEC2" style={{ "--d": "-0.8s" }}/>
-                <circle className="ember" cx="116" cy="322" r="1.8" fill="#E6E8F0" style={{ "--d": "-1.6s" }}/>
+        {/* Head is its own group so it can make a subtle observing movement */}
+        <g className="wolf-head">
+          {/* Rear ear */}
+          <path d="M264 119 L254 65 L300 104 L306 143Z" fill="url(#wolfShadow)" stroke="#343B4A" strokeWidth="3" strokeLinejoin="round" />
+          <path d="M269 111 L265 80 L290 105Z" fill="#343B4A" />
 
-                <path className="ink" d="M114 308 Q118 298 140 298 L322 298 Q348 298 354 309 Q348 320 322 321 L140 321 Q118 321 114 308Z" fill="#68738C"/>
-                <path d="M136 303 L326 303" stroke="#A8AEC2" strokeWidth="2.5" strokeLinecap="round"/>
-                <rect x="150" y="311" width="150" height="4" rx="2" fill="#343B4A" opacity="0.55"/>
-                <circle className="led" cx="332" cy="309" r="3" fill="#E6E8F0"/>
+          {/* Main ear */}
+          <path d="M303 132 L325 54 L350 125 L342 158Z" fill="url(#wolfSilver)" stroke="#343B4A" strokeWidth="3" strokeLinejoin="round" />
+          <path d="M321 116 L329 76 L341 123Z" fill="#68738C" opacity=".8" />
 
-                <g className="rider">
+          {/* Head and cheek silhouette */}
+          <path
+            d="M267 137 C281 111 315 105 342 122 C361 134 369 151 369 169 L402 184 L380 198 L362 198 C352 220 329 231 303 220 L279 201 C264 184 257 157 267 137Z"
+            fill="url(#wolfSilver)"
+            stroke="#343B4A"
+            strokeWidth="3"
+            strokeLinejoin="round"
+          />
 
-                    <rect className="ink" x="158" y="212" width="30" height="64" rx="12" fill="#68738C"/>
-                    <rect x="164" y="222" width="18" height="6" rx="3" fill="#A8AEC2"/>
+          {/* Brow / mask markings */}
+          <path d="M277 146 C295 126 319 123 340 135 L324 151 L296 157Z" fill="#68738C" opacity=".75" />
+          <path d="M286 163 Q305 148 326 157 L311 168 L292 172Z" fill="#0D0F14" />
+          <path className="wolf-eye-glow" d="M290 160 L313 155 L302 166Z" fill="#E6E8F0" />
+          <circle cx="302" cy="161" r="2.2" fill="#FFFFFF" />
 
-                    <path d="M198 222 Q168 250 168 288" stroke="#343B4A" strokeWidth="25" strokeLinecap="round" fill="none"/>
-                    <path d="M198 222 Q168 250 168 288" stroke="#E6E8F0" strokeWidth="20" strokeLinecap="round" fill="none"/>
-                    <circle className="ink" cx="168" cy="290" r="10" fill="#A8AEC2"/>
+          {/* Muzzle */}
+          <path d="M326 174 L402 184 L379 202 L343 204 L319 190Z" fill="#E6E8F0" stroke="#343B4A" strokeWidth="2.5" strokeLinejoin="round" />
+          <path d="M385 182 L403 184 L390 194 L378 191Z" fill="#151821" />
+          <path d="M346 202 Q364 211 381 199" fill="none" stroke="#68738C" strokeWidth="2" strokeLinecap="round" />
+          <path d="M333 188 L365 190" stroke="#FFFFFF" strokeWidth="1.5" opacity=".65" />
 
-                    <g className="astro-torso">
-                        <g transform="rotate(-5 205 290)">
-                            <rect className="ink" x="178" y="198" width="58" height="98" rx="26" fill="url(#astroSuit)"/>
-                            <rect x="212" y="232" width="20" height="26" rx="6" fill="#151821" stroke="#68738C" strokeWidth="2"/>
-                            <circle className="led" cx="219" cy="240" r="2.5" fill="#A8AEC2"/>
-                            <rect x="215" y="248" width="12" height="3" rx="1.5" fill="#68738C"/>
-                            <rect x="180" y="278" width="54" height="9" rx="4.5" fill="#A8AEC2"/>
-                            <ellipse className="ink" cx="212" cy="198" rx="30" ry="9" fill="#A8AEC2"/>
-                        </g>
-                    </g>
-
-                    <path d="M208 284 L264 250" stroke="#343B4A" strokeWidth="30" strokeLinecap="round" fill="none"/>
-                    <path d="M208 284 L264 250" stroke="#E6E8F0" strokeWidth="25" strokeLinecap="round" fill="none"/>
-                    <path d="M264 250 L288 286" stroke="#343B4A" strokeWidth="28" strokeLinecap="round" fill="none"/>
-                    <path d="M264 250 L288 286" stroke="url(#astroSuit)" strokeWidth="23" strokeLinecap="round" fill="none"/>
-                    <rect className="ink" x="272" y="282" width="42" height="17" rx="8" fill="#A8AEC2"/>
-
-                    <path d="M224 224 Q238 250 262 236" stroke="#343B4A" strokeWidth="25" strokeLinecap="round" fill="none"/>
-                    <path d="M224 224 Q238 250 262 236" stroke="#E6E8F0" strokeWidth="20" strokeLinecap="round" fill="none"/>
-                    <circle className="ink" cx="268" cy="232" r="10" fill="#A8AEC2"/>
-
-                    <g className="astro-head">
-                        <g transform="rotate(-8 212 196)">
-                            <circle className="ink" cx="218" cy="150" r="43" fill="url(#astroShell)"/>
-                            <rect x="236" y="106" width="18" height="5" rx="2.5" fill="#343B4A" transform="rotate(30 245 108)"/>
-                            <circle cx="190" cy="120" r="3.5" fill="#343B4A"/>
-                            <ellipse className="ink" cx="236" cy="153" rx="33" ry="29" fill="#E6E8F0"/>
-                            <ellipse className="ink" cx="236" cy="153" rx="28" ry="24" fill="url(#astroVisor)"/>
-                            <g clipPath="url(#astroVisorClip)">
-                                <path className="visor-glint" d="M252 134 Q262 153 250 172" stroke="#A8AEC2" strokeWidth="4" fill="none" strokeLinecap="round"/>
-                                <circle cx="248" cy="144" r="6" fill="none" stroke="#A8AEC2" strokeWidth="1.5" opacity="0.8"/>
-                                <circle cx="248" cy="144" r="3" fill="#050608"/>
-                                <path d="M214 142 Q222 134 236 133" stroke="#ffffff" strokeWidth="3" opacity="0.3" fill="none" strokeLinecap="round"/>
-                                <g className="visor-sweep">
-                                    <path d="M212 124 H224 L216 182 H204 Z" fill="#ffffff" opacity="0.22"/>
-                                </g>
-                            </g>
-                        </g>
-                    </g>
-
-                </g>
-            </g>
+          {/* Angular cheek fur */}
+          <path d="M276 181 L258 193 L280 198 L291 214 L309 220 L298 196Z" fill="#A8AEC2" stroke="#343B4A" strokeWidth="2" strokeLinejoin="round" />
+          <path d="M278 190 L291 201 L301 204" fill="none" stroke="#FFFFFF" strokeWidth="1.5" opacity=".7" />
         </g>
+      </g>
+
+      {/* Slow drifting particles */}
+      <g className="wolf-particles">
+        <circle cx="90" cy="292" r="2" />
+        <circle cx="104" cy="280" r="1.5" />
+        <circle cx="344" cy="272" r="1.8" />
+        <circle cx="385" cy="325" r="1.5" />
+      </g>
     </svg>
-}
+  );
+};
 
 export default Astronaut;
