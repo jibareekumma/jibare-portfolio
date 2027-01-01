@@ -1,4 +1,6 @@
-import logo from "/icons/my_logo.png"
+
+
+import logo from "/icons/new-logo(tsp).png"
 import hamburgerIcon from "/icons/hamburger-icon.png"
 import closeIcon from "/icons/cancel_icon2.png"
 

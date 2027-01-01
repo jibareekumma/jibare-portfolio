@@ -1,308 +1,108 @@
-.wolf-scene {
+.pangolin-scene {
   display: block;
   width: 100%;
   height: auto;
   overflow: visible;
 }
-.wolf-scene .wolf-atmosphere {
-  transform-origin: 228px 210px;
-  animation: wolf-atmosphere-breathe 7s ease-in-out infinite alternate;
+.pangolin-scene .stars circle {
+  animation: star-fade 5s ease-in-out infinite alternate;
 }
-.wolf-scene .wolf-stars use {
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: wolf-twinkle 4s ease-in-out infinite;
+.pangolin-scene .stars circle:nth-child(2n) {
+  animation-delay: -2s;
 }
-.wolf-scene .wolf-stars use:nth-child(2) {
-  animation-delay: -1.2s;
+.pangolin-scene .stars circle:nth-child(3n) {
+  animation-delay: -3.5s;
 }
-.wolf-scene .wolf-stars use:nth-child(3) {
-  animation-delay: -2.1s;
+.pangolin-scene .pangolin-float {
+  animation: pangolin-float 7s ease-in-out infinite;
 }
-.wolf-scene .wolf-stars use:nth-child(4) {
-  animation-delay: -0.7s;
-}
-.wolf-scene .wolf-stars use:nth-child(5) {
-  animation-delay: -2.8s;
-}
-.wolf-scene .wolf-streaks path {
-  stroke-width: 1.4;
-  opacity: 0.45;
-  animation: wolf-streak-pulse 5s ease-in-out infinite alternate;
-}
-.wolf-scene .wolf-streaks path:nth-child(2) {
-  animation-delay: -1.5s;
-}
-.wolf-scene .wolf-streaks path:nth-child(3) {
-  animation-delay: -2.4s;
-}
-.wolf-scene .wolf-streaks path:nth-child(4) {
-  animation-delay: -0.8s;
-}
-.wolf-scene .energy-core {
+.pangolin-scene .pangolin-spin {
   transform-box: view-box;
-  transform-origin: 365px 112px;
-  animation: energy-drift 7s ease-in-out infinite;
+  transform-origin: 190px 225px;
+  animation: pangolin-spin 36s linear infinite;
 }
-.wolf-scene .energy-halo {
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: energy-halo-pulse 4s ease-in-out infinite alternate;
+.pangolin-scene .scale-glow {
+  mix-blend-mode: screen;
+  animation: scale-pulse 3.5s ease-in-out infinite alternate;
 }
-.wolf-scene .energy-orbit {
-  transform-box: fill-box;
-  transform-origin: center;
+.pangolin-scene .saturn {
+  animation: saturn-orbit 14s linear infinite;
 }
-.wolf-scene .energy-orbit-back {
-  animation: energy-orbit-rotate 12s linear infinite;
+.pangolin-scene .ring-dust {
+  stroke-dasharray: 1 11 3 17;
+  animation: ring-flow 3s linear infinite;
 }
-.wolf-scene .energy-orbit-front {
-  animation: energy-orbit-rotate-reverse 16s linear infinite;
-}
-.wolf-scene .energy-crystal {
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: crystal-turn 6s ease-in-out infinite alternate;
-}
-.wolf-scene .energy-point {
-  animation: energy-point-pulse 2.8s ease-in-out infinite alternate;
-}
-.wolf-scene .wolf-platform-group {
-  transform-box: view-box;
-  transform-origin: 220px 315px;
-  animation: platform-hover 6s ease-in-out infinite;
-}
-.wolf-scene .platform-glow,
-.wolf-scene .platform-thrust {
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: platform-thrust 2.8s ease-in-out infinite alternate;
-}
-.wolf-scene .platform-led {
-  animation: platform-led-blink 2.5s steps(2, end) infinite;
-}
-.wolf-scene .wolf-character {
-  transform-box: view-box;
-  transform-origin: 220px 300px;
-  animation: wolf-hover 6s ease-in-out infinite;
-}
-.wolf-scene .wolf-tail {
-  transform-box: fill-box;
-  transform-origin: 100% 45%;
-  animation: wolf-tail-sway 3.8s ease-in-out infinite alternate;
-}
-.wolf-scene .wolf-head {
-  transform-box: view-box;
-  transform-origin: 310px 195px;
-  animation: wolf-observe 7s ease-in-out infinite;
-}
-.wolf-scene .wolf-leg-front {
-  transform-box: fill-box;
-  transform-origin: 50% 5%;
-  animation: wolf-step-front 7s ease-in-out infinite;
-}
-.wolf-scene .wolf-leg-back {
-  transform-box: fill-box;
-  transform-origin: 50% 5%;
-  animation: wolf-step-back 7s ease-in-out infinite;
-}
-.wolf-scene .wolf-eye-glow {
-  animation: wolf-eye-pulse 4.5s ease-in-out infinite;
-}
-.wolf-scene .wolf-particles circle {
-  fill: #A8AEC2;
-  opacity: 0;
-  animation: wolf-particle-rise 5s ease-in-out infinite;
-}
-.wolf-scene .wolf-particles circle:nth-child(2) {
-  animation-delay: -1.4s;
-}
-.wolf-scene .wolf-particles circle:nth-child(3) {
-  animation-delay: -2.7s;
-}
-.wolf-scene .wolf-particles circle:nth-child(4) {
-  animation-delay: -3.6s;
+.pangolin-scene .ring-signal {
+  stroke-dasharray: 14 210;
+  animation: ring-signal 5s linear infinite;
 }
 
-@keyframes wolf-atmosphere-breathe {
-  from {
-    opacity: 0.65;
-    transform: scale(0.97);
-  }
+@keyframes pangolin-spin {
   to {
-    opacity: 1;
-    transform: scale(1.04);
+    transform: rotate(360deg);
   }
 }
-@keyframes wolf-twinkle {
-  0%, 100% {
-    opacity: 0.25;
-    transform: scale(0.72);
-  }
-  50% {
-    opacity: 1;
-    transform: scale(1.12);
-  }
-}
-@keyframes wolf-streak-pulse {
-  from {
-    opacity: 0.18;
-  }
-  to {
-    opacity: 0.65;
-  }
-}
-@keyframes energy-drift {
-  0%, 100% {
-    transform: translate(0, 0);
-  }
-  50% {
-    transform: translate(-3px, -9px);
-  }
-}
-@keyframes energy-halo-pulse {
-  from {
-    opacity: 0.55;
-    transform: scale(0.92);
-  }
-  to {
-    opacity: 1;
-    transform: scale(1.08);
-  }
-}
-@keyframes energy-orbit-rotate {
-  from {
-    transform: rotate(-18deg);
-  }
-  to {
-    transform: rotate(342deg);
-  }
-}
-@keyframes energy-orbit-rotate-reverse {
-  from {
-    transform: rotate(18deg) scaleY(0.88);
-  }
-  to {
-    transform: rotate(-342deg) scaleY(0.88);
-  }
-}
-@keyframes crystal-turn {
-  0%, 100% {
-    transform: rotate(-5deg) scale(0.97);
-  }
-  50% {
-    transform: rotate(7deg) scale(1.04);
-  }
-}
-@keyframes energy-point-pulse {
-  from {
-    opacity: 0.45;
-    r: 2.5px;
-  }
-  to {
-    opacity: 1;
-    r: 4.5px;
-  }
-}
-@keyframes platform-hover {
+@keyframes pangolin-float {
   0%, 100% {
     transform: translateY(0);
   }
   50% {
-    transform: translateY(-5px);
+    transform: translateY(-8px);
   }
 }
-@keyframes platform-thrust {
+@keyframes scale-pulse {
   from {
-    opacity: 0.25;
-    transform: scaleX(0.82);
+    opacity: 0.15;
   }
   to {
-    opacity: 0.72;
-    transform: scaleX(1.12);
+    opacity: 0.9;
   }
 }
-@keyframes platform-led-blink {
-  0%, 75%, 100% {
-    opacity: 1;
+@keyframes star-fade {
+  from {
+    opacity: 0.15;
   }
-  82% {
-    opacity: 0.25;
+  to {
+    opacity: 0.8;
   }
 }
-@keyframes wolf-hover {
+@keyframes saturn-orbit {
   0%, 100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-7px);
-  }
-}
-@keyframes wolf-tail-sway {
-  from {
-    transform: rotate(-3deg);
-  }
-  to {
-    transform: rotate(4deg);
-  }
-}
-@keyframes wolf-observe {
-  0%, 22%, 100% {
-    transform: rotate(0deg);
-  }
-  36%, 55% {
-    transform: rotate(-2.5deg);
-  }
-  68%, 82% {
-    transform: rotate(1deg);
-  }
-}
-@keyframes wolf-step-front {
-  0%, 28%, 100% {
-    transform: rotate(0deg) translateY(0);
-  }
-  38% {
-    transform: rotate(-5deg) translateY(-2px);
-  }
-  48% {
-    transform: rotate(2deg) translateY(0);
-  }
-}
-@keyframes wolf-step-back {
-  0%, 32%, 100% {
-    transform: rotate(0deg);
-  }
-  42% {
-    transform: rotate(3deg) translateY(-1px);
-  }
-  52% {
-    transform: rotate(-1deg);
-  }
-}
-@keyframes wolf-eye-pulse {
-  0%, 70%, 100% {
-    opacity: 0.65;
-  }
-  78%, 88% {
-    opacity: 1;
-  }
-}
-@keyframes wolf-particle-rise {
-  0% {
-    opacity: 0;
-    transform: translateY(7px);
+    transform: translate(0, -9px);
   }
   25% {
-    opacity: 0.7;
+    transform: translate(9px, 0);
   }
-  100% {
-    opacity: 0;
-    transform: translateY(-20px);
+  50% {
+    transform: translate(0, 9px);
+  }
+  75% {
+    transform: translate(-9px, 0);
+  }
+}
+@keyframes ring-flow {
+  to {
+    stroke-dashoffset: -64;
+  }
+}
+@keyframes ring-signal {
+  from {
+    stroke-dashoffset: 14;
+  }
+  to {
+    stroke-dashoffset: -210;
+  }
+}
+@media (max-width: 768px) {
+  .pangolin-scene {
+    width: min(82%, 380px);
+    margin-left: auto;
+    margin-right: 0;
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .wolf-scene,
-  .wolf-scene * {
+  .pangolin-scene,
+  .pangolin-scene * {
     animation: none !important;
   }
 }/*# sourceMappingURL=Astronaut.css.map */
